@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <script>
     try {
       const saved = localStorage.getItem("color-scheme");
-      if (saved === "light" || saved === "dark") {
-        document.querySelector('meta[name="color-scheme"]').content = saved;
+      if (saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
       }
     } catch (_) {}
   </script>
@@ -19,9 +19,12 @@
   <meta property="og:description" content="Médico Especialista en Rehabilitación con +9 años de experiencia clínica y creador del ecosistema DeepLuxMed: biomecánica 3D con IA, expedientes clínicos (NOM-024), calculadoras hospitalarias y EdTech médica.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3a5b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='22' font-weight='700'%3EJMYR%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
 
       /* Fallback tokens for browsers without light-dark() */
       --bg-page: #f3f6fa;
@@ -44,11 +47,12 @@
       --shadow-color-2: rgba(11, 58, 91, 0.06);
       --shadow-card: 0 1px 2px var(--shadow-color-1), 0 10px 30px var(--shadow-color-2);
 
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --radius-md: 12px;
       --radius-lg: 18px;
-      --max-width: 1040px;
+      --max-width: 1160px;
 
       scrollbar-color: var(--border-strong) var(--bg-page);
 
@@ -61,7 +65,7 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) {
         --bg-page: #0b1220;
         --bg-surface: #111a2c;
         --bg-subtle: #162238;
@@ -353,15 +357,19 @@
     }
 
     .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
       gap: 24px;
-      flex-wrap: wrap;
+    }
+
+    @media (max-width: 780px) {
+      .hero-top {
+        grid-template-columns: 1fr;
+      }
     }
 
     .hero-identity {
-      flex: 1 1 560px;
       min-inline-size: 0;
     }
 
@@ -804,7 +812,7 @@
     @media print {
       @page {
         size: Letter;
-        margin: 0.45in 0.55in;
+        margin: 0.35in 0.45in;
       }
 
       :root {
@@ -825,8 +833,8 @@
       }
 
       body {
-        font-size: 9.2pt;
-        line-height: 1.38;
+        font-size: 8.2pt;
+        line-height: 1.25;
         background: #ffffff;
         color: #111827;
       }
@@ -847,32 +855,87 @@
       .hero,
       .card {
         box-shadow: none;
-        padding: 10px 12px;
-        border-radius: 6px;
+        padding: 7px 10px;
+        border-radius: 5px;
+      }
+
+      .kpi,
+      .skill-group,
+      .project-card,
+      .security-card,
+      .timeline-item,
+      .edu-card {
         break-inside: avoid;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+        margin-block-end: 2px;
+      }
+
+      h2 {
+        font-size: 1rem;
+        margin-block-end: 6px;
+      }
+
+      h3 {
+        font-size: 0.88rem;
+      }
+
+      .availability-pill {
+        padding: 2px 8px;
+        font-size: 0.72rem;
+        margin-block-end: 6px;
+      }
+
+      .hero-summary,
+      .hero-subtitle {
+        margin-block: 4px;
       }
 
       .kpi-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-        margin-block-start: 10px;
-        padding-block-start: 10px;
+        gap: 6px;
+        margin-block-start: 6px;
+        padding-block-start: 6px;
+      }
+
+      .kpi {
+        padding: 5px 8px;
       }
 
       .skills-grid,
       .projects-grid,
       .security-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        gap: 6px;
       }
 
       .edu-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+        gap: 6px;
+      }
+
+      .project-card {
+        gap: 6px;
       }
 
       .project-card[hidden] {
         display: flex !important;
+      }
+
+      .tag,
+      .pill {
+        padding: 1px 6px;
+        font-size: 0.72rem;
+      }
+
+      .timeline {
+        gap: 6px;
+      }
+
+      .timeline-item {
+        padding: 6px 10px;
       }
 
       details.tech-details {
@@ -880,7 +943,7 @@
       }
 
       .section {
-        margin-block-start: 14px;
+        margin-block-start: 8px;
       }
     }
   </style>
@@ -1066,7 +1129,7 @@
               <span class="project-category">Visión Artificial · 3D</span>
               <span class="project-badge">100 % Local en Navegador</span>
             </div>
-            <h3>Anatomy Studio 3D &amp; GaitTest</h3>
+            <h3>POSE — Anatomy Studio 3D &amp; GaitTest</h3>
             <p class="project-desc">Laboratorio clínico de marcha por webcam/video y visor anatómico 3D con rig completo (237 huesos, 511 músculos) y 257 fichas anatómicas Z-Anatomy en español.</p>
             <ul class="project-bullets">
               <li>Estimación de pose con <strong>BlazePose (33 landmarks)</strong>, MoveNet y PoseNet sin equipo costoso de laboratorio.</li>
@@ -1079,6 +1142,8 @@
             </details>
           </div>
           <div class="project-links">
+            <a href="https://pose-dlm.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir app (pose-dlm.vercel.app)</a>
+            <a href="https://drive.google.com/file/d/1qGsnwBj-OWDPa7pBrk4KNLhtvVOk2mWo/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver video demo</a>
             <a href="https://github.com/JMYocupicioR/Anatomy3d-biomecanics" target="_blank" rel="noopener noreferrer">Código en GitHub</a>
           </div>
         </article>
@@ -1360,7 +1425,7 @@
         </article>
         <article class="card edu-card">
           <h3>Especialidad en Medicina Física y Rehabilitación</h3>
-          <p><strong>IMSS Mérida (UADY)</strong> · Marzo 2023 – presente · 4.º año</p>
+          <p><strong>IMSS Mérida (UADY)</strong> · Marzo 2023 – presente · 4.º año- Marzo 2027</p>
         </article>
         <article class="card edu-card">
           <h3>Licenciatura en Medicina</h3>
@@ -1438,7 +1503,7 @@
       function getRenderedScheme() {
         const content = metaScheme.getAttribute("content");
         if (content === "light" || content === "dark") return content;
-        return getSystemScheme();
+        return "light";
       }
 
       function syncThemeButton() {
@@ -1455,30 +1520,24 @@
         themeToggle.addEventListener("click", () => {
           const current = getRenderedScheme();
           const target = current === "dark" ? "light" : "dark";
-          const system = getSystemScheme();
           try {
-            if (target === system) {
+            if (target === "light") {
               localStorage.removeItem("color-scheme");
-              metaScheme.setAttribute("content", "light dark");
             } else {
               localStorage.setItem("color-scheme", target);
-              metaScheme.setAttribute("content", target);
             }
-          } catch (_) {
-            metaScheme.setAttribute("content", target === system ? "light dark" : target);
-          }
+          } catch (_) {}
+          metaScheme.setAttribute("content", target);
           syncThemeButton();
         });
 
         window.addEventListener("storage", (e) => {
           if (e.key === "color-scheme") {
-            const next = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
+            const next = e.newValue === "dark" ? "dark" : "light";
             metaScheme.setAttribute("content", next);
             syncThemeButton();
           }
         });
-
-        systemMedia.addEventListener("change", syncThemeButton);
       }
 
       if (printBtn) {
