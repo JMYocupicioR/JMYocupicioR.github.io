@@ -1049,6 +1049,7 @@
       </nav>
 
       <div class="topbar-actions">
+        <button id="lang-toggle" class="btn btn-compact" type="button" aria-label="Translate CV to English">EN</button>
         <button id="theme-toggle" class="btn btn-compact theme-toggle" type="button" aria-label="Cambiar tema de color">
           <span class="label-to-dark">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1625,15 +1626,203 @@
       if (copyEmailBtn && copyStatus) {
         copyEmailBtn.addEventListener("click", async () => {
           const email = "jmyocupicior@gmail.com";
+          const isEn = document.documentElement.lang === "en";
           try {
             await navigator.clipboard.writeText(email);
-            copyStatus.textContent = "Correo copiado al portapapeles.";
+            copyStatus.textContent = isEn ? "Email copied to clipboard." : "Correo copiado al portapapeles.";
           } catch (_) {
-            copyStatus.textContent = "Correo: jmyocupicior@gmail.com";
+            copyStatus.textContent = isEn ? "Email: jmyocupicior@gmail.com" : "Correo: jmyocupicior@gmail.com";
           }
           setTimeout(() => {
             copyStatus.textContent = "";
           }, 3500);
+        });
+      }
+
+      /* Automatic ES <-> EN CV translation */
+      const langToggle = document.getElementById("lang-toggle");
+      const enPairs = [
+        [".skip-link", "Skip to main content"],
+        [".nav-links li:nth-child(1) a", "Skills"],
+        [".nav-links li:nth-child(2) a", "Projects"],
+        [".nav-links li:nth-child(3) a", "Security"],
+        [".nav-links li:nth-child(4) a", "Experience"],
+        [".nav-links li:nth-child(5) a", "Education"],
+        [".nav-links li:nth-child(6) a", "Contact"],
+        ["#theme-toggle .label-to-dark", '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark'],
+        ["#theme-toggle .label-to-light", '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> Light'],
+        ["#print-btn", '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / PDF'],
+        [".availability-pill", '<span class="dot" aria-hidden="true"></span> Available for HealthTech, Data &amp; Clinical Consulting'],
+        [".hero-role", "PM&amp;R Physician · HealthTech &amp; Clinical AI Builder · Healthcare Data Analyst"],
+        [".hero-location", "Mérida, Yucatán, Mexico (Remote / Hybrid) · English C1 · +9 years clinical experience"],
+        [".hero-summary", '4th-year Physical Medicine &amp; Rehabilitation Resident Physician, Healthcare Data Analyst (TripleTen), and founder of the <strong>DeepLuxMed</strong> ecosystem. I combine hospital clinical practice with full-stack software engineering, browser-based computer vision (Three.js, TensorFlow.js, MediaPipe), Python biostatistics, and secure PostgreSQL/Supabase architectures (RLS, RBAC, audit logs) aligned with NOM-004, NOM-024, and LFPDPPP.'],
+        [".hero-actions a[href='#proyectos']", "Explore production projects"],
+        [".hero-actions a[href*='wa.me']", "Direct WhatsApp"],
+        ["#copy-email-btn", "Copy email (jmyocupicior@gmail.com)"],
+        [".kpi-item:nth-child(1) .kpi-value", "+9 years"],
+        [".kpi-item:nth-child(1) .kpi-label", "Of clinical, occupational, and hospital medical practice"],
+        [".kpi-item:nth-child(2) .kpi-value", "–67 %"],
+        [".kpi-item:nth-child(2) .kpi-label", "Clinical evaluation time (from 30 to 10 min per visit)"],
+        [".kpi-item:nth-child(3) .kpi-value", "+15 %"],
+        [".kpi-item:nth-child(3) .kpi-label", "Increase in successful therapeutic discharges via analytics"],
+        [".kpi-item:nth-child(4) .kpi-value", "2 hospitals"],
+        [".kpi-item:nth-child(4) .kpi-label", "Using clinical dosing calculator in production (T1 &amp; HRAPY)"],
+        ["#heading-skills", "Hybrid Competencies (Clinical · Data · Engineering)"],
+        ["#habilidades .section-sub", "End-to-end capability to design from real clinical workflows to secure production deployment."],
+        ["#habilidades .skills-grid article:nth-child(1) h3", "Data, Biostatistics &amp; Artificial Intelligence"],
+        ["#habilidades .skills-grid article:nth-child(1) .project-desc", "Extraction, cleaning, predictive modeling, and computer vision applied to clinical and movement analysis."],
+        ["#habilidades .skills-grid article:nth-child(2) h3", "Product Engineering &amp; Full Stack"],
+        ["#habilidades .skills-grid article:nth-child(2) .project-desc", "Progressive web apps, cross-platform mobile, offline desktop software, and 3D anatomical visualization."],
+        ["#habilidades .skills-grid article:nth-child(3) h3", "Healthcare Security, Privacy &amp; Compliance"],
+        ["#habilidades .skills-grid article:nth-child(3) .project-desc", "Architecture focused on sensitive health data protection, clinical traceability, and regulatory compliance."],
+        ["#habilidades .skills-grid article:nth-child(4) h3", "Clinical Domain &amp; Medical EdTech"],
+        ["#habilidades .skills-grid article:nth-child(4) .project-desc", "Direct medical specialty expertise to build tools adopted by clinicians without friction."],
+        ["#heading-projects", "Project Ecosystem (DeepLuxMed &amp; Analytics)"],
+        ["#proyectos .section-sub", "Clinical, biomechanical, educational, and statistical solutions designed and shipped end-to-end."],
+        [".filter-btn[data-filter='all']", "All (8)"],
+        [".filter-btn[data-filter='ia']", "Biomechanics &amp; AI"],
+        [".filter-btn[data-filter='clinica']", "Clinical &amp; EHR"],
+        [".filter-btn[data-filter='edtech']", "Medical EdTech"],
+        [".filter-btn[data-filter='datos']", "Data &amp; Biostatistics"],
+        [".projects-grid .project-card:nth-child(1) .project-category", "Computer Vision · 3D"],
+        [".projects-grid .project-card:nth-child(1) .project-badge", "100% Local in Browser"],
+        [".projects-grid .project-card:nth-child(1) .project-desc", "Webcam/video clinical gait lab and 3D anatomical viewer with full rig (237 bones, 511 muscles) and 257 Z-Anatomy cards."],
+        [".projects-grid .project-card:nth-child(1) .project-bullets", "<li>Pose estimation with <strong>BlazePose (33 landmarks)</strong>, MoveNet, and PoseNet without costly lab hardware.</li><li>Biomechanical post-processing in <strong>Web Worker</strong> (PCHIP, 4th-order Butterworth filter) and automated OGS scoring.</li><li>Exports to clinical PDF, CSV, C3D, and <strong>OpenSim (.trc / .mot)</strong> with full privacy in IndexedDB.</li>"],
+        [".projects-grid .project-card:nth-child(1) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(1) .project-links a:nth-child(1)", "Open app (pose-dlm.vercel.app)"],
+        [".projects-grid .project-card:nth-child(1) .project-links a:nth-child(2)", "Watch demo video"],
+        [".projects-grid .project-card:nth-child(2) .project-category", "EHR · Telerehabilitation"],
+        [".projects-grid .project-card:nth-child(2) .project-desc", "Multi-clinic Electronic Health Record, smart scheduling, QR patient portal, and telerehabilitation platform with longitudinal research capture."],
+        [".projects-grid .project-card:nth-child(2) .project-bullets", "<li>PostgreSQL/Supabase database (83+ migrations) with <strong>Row Level Security (RLS)</strong>, RBAC, and audit logs.</li><li>Visual prescription editor with immutable snapshots, digital signature, voice dictation, and OpenAI/Gemini assistance.</li><li>Longitudinal questionnaires and exercise prescription (<em>FisioterapiApp</em>) ready for SQL/Python analysis.</li>"],
+        [".projects-grid .project-card:nth-child(2) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(3) .project-category", "Clinical Decision · 3D"],
+        [".projects-grid .project-card:nth-child(3) .project-badge", "In use at Hospital T1 &amp; HRAPY"],
+        [".projects-grid .project-card:nth-child(3) h3", "SONOTOX — Botulinum Toxin"],
+        [".projects-grid .project-card:nth-child(3) .project-desc", "Specialized app to standardize dose calculation, muscle-group distribution, and ultrasound guidance for botulinum toxin infiltration."],
+        [".projects-grid .project-card:nth-child(3) .project-bullets", "<li>Adopted in real clinical practice across two hospital sites (<strong>Hospital T1 and HRAPY</strong>).</li><li>Reduces manual per-muscle dosing errors and generates ready-to-sign PDF/DOCX clinical reports.</li><li>Integrates 3D anatomical visualization and smart assistance powered by Google Gemini.</li>"],
+        [".projects-grid .project-card:nth-child(3) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(3) .project-links a", "Open demo at toxina.netlify.app"],
+        [".projects-grid .project-card:nth-child(4) .project-category", "Functional Assessment · Cognition"],
+        [".projects-grid .project-card:nth-child(4) .project-badge", "–67% visit time"],
+        [".projects-grid .project-card:nth-child(4) .project-desc", "Cross-platform automation of clinical scales (FIM, Barthel) and adaptive cognitive rehabilitation platform for neurological patients."],
+        [".projects-grid .project-card:nth-child(4) .project-bullets", "<li>Reduced functional assessment time in consultation from <strong>30 to 10 minutes</strong> during IMSS residency.</li><li>Dynamic scale engine (<code>json-logic-js</code>) on web &amp; mobile (Expo) with Puppeteer PDF generation.</li><li><em>CognitivApp</em> built in Next.js + <code>jsPsych 8.0</code> with 27 audited RLS policies and Zod validation.</li>"],
+        [".projects-grid .project-card:nth-child(4) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(5) .project-category", "EdTech · Medical LMS"],
+        [".projects-grid .project-card:nth-child(5) .project-badge", "In production"],
+        [".projects-grid .project-card:nth-child(5) h3", "Interventional Ultrasound Course Platform"],
+        [".projects-grid .project-card:nth-child(5) .project-desc", "LMS and PWA for specialist physicians in ultrasound-guided interventionism (Funcionalia Sporting): VOD, live classes, exams, and diplomas."],
+        [".projects-grid .project-card:nth-child(5) .project-bullets", "<li>Streaming via <strong>Mux</strong>, live sessions via <strong>LiveKit</strong>, <strong>Stripe</strong> payments, and Web Push notifications.</li><li>Verified attendance with <strong>HMAC-signed QR codes</strong> and automated PDF diploma issuance.</li><li>Usage and academic performance dashboards for medical coordinators.</li>"],
+        [".projects-grid .project-card:nth-child(5) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(6) .project-category", "EdTech · Mobile &amp; Web"],
+        [".projects-grid .project-card:nth-child(6) .project-badge", "SM-2 Spaced Repetition"],
+        [".projects-grid .project-card:nth-child(6) .project-desc", "Gamified board-exam prep platform for Rehabilitation Medicine (web dashboard + Expo app) and electrodiagnosis training tool."],
+        [".projects-grid .project-card:nth-child(6) .project-bullets", "<li><strong>Spaced repetition (SM-2)</strong> algorithm, clinical island progression, and Gap Analysis analytics.</li><li><em>NeuroSAFE</em> automates EMG case banks and issues QR-verifiable certificates/documents.</li>"],
+        [".projects-grid .project-card:nth-child(6) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(7) .project-category", "Offline Biostatistics"],
+        [".projects-grid .project-card:nth-child(7) .project-desc", "100% offline SPSS-style desktop biostatistics suite for clinics and researchers, paired with an OCR parser for electromyography reports."],
+        [".projects-grid .project-card:nth-child(7) .project-bullets", "<li>Python/Flask engine with normality tests, t-test, ANOVA, Mann-Whitney, and linear/logistic regression.</li><li>Local <strong>SQLite</strong> persistence and interactive Plotly charts without uploading sensitive data to the cloud.</li><li><em>ENMG-DLM</em> parser extracting clinical findings from PDF, DOCX, RTF, and images (<code>tesseract.js</code>).</li>"],
+        [".projects-grid .project-card:nth-child(7) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(7) .project-links a", "View ENMG module"],
+        [".projects-grid .project-card:nth-child(8) .project-desc", "ETL pipelines, exploratory data analysis (EDA), predictive models, and executive dashboards for strategic business and operational decisions."],
+        [".projects-grid .project-card:nth-child(8) h3", "Data Science &amp; Analytics Portfolio"],
+        [".projects-grid .project-card:nth-child(8) .project-bullets", "<li>Retention, sales forecasting, and <em>churn</em> prediction models with <code>scikit-learn</code>.</li><li>Analytical SQL queries and executive visualization in Power BI, Matplotlib, and Seaborn.</li>"],
+        [".projects-grid .project-card:nth-child(8) summary", "Tech stack &amp; architecture"],
+        [".projects-grid .project-card:nth-child(8) .project-links a", "GitHub Repositories"],
+        ["#heading-security", "Security, Privacy &amp; Clinical Compliance"],
+        ["#seguridad .section-sub", "Architecture engineered to protect sensitive medical data from the browser to the database."],
+        ["#seguridad .security-grid article:nth-child(1) h3", "100% Local Browser Computer Vision"],
+        ["#seguridad .security-grid article:nth-child(1) p", "In <em>Anatomy Studio 3D</em> and <em>GaitTest</em>, webcam pose tracking, Web Worker biomechanical filtering, and PDF generation run on the user's device. Patient video is never sent to external servers."],
+        ["#seguridad .security-grid article:nth-child(2) h3", "Multi-Clinic Isolation (PostgreSQL RLS + RBAC)"],
+        ["#seguridad .security-grid article:nth-child(2) p", "All clinical tables enforce strict <strong>Row Level Security (RLS)</strong> per clinic and physician, role-based access control (<code>super_admin</code>, <code>doctor</code>, <code>administrator</code>, <code>therapist</code>, <code>assistant</code>, <code>patient</code>), and Zod validation."],
+        ["#seguridad .security-grid article:nth-child(3) h3", "Auditing, Traceability &amp; ARCO Rights"],
+        ["#seguridad .security-grid article:nth-child(3) p", "Change and access logging in <code>audit_logs</code> and <code>patient_access_logs</code>, immutable prescription snapshots, and modules for privacy consents and ARCO requests (<code>privacy_consents</code>)."],
+        ["#seguridad .security-grid article:nth-child(4) h3", "Healthcare Regulatory Alignment"],
+        ["#seguridad .security-grid article:nth-child(4) p", "Workflows designed around <strong>NOM-004-SSA3</strong> (clinical record), <strong>NOM-024-SSA3</strong> (electronic health systems), <strong>LFPDPPP</strong> (sensitive personal data in Mexico), and <strong>INDICAS</strong> quality indicators."],
+        ["#heading-exp", "Professional Experience"],
+        ["#experiencia .section-sub", "Combined career across hospital/occupational clinical care and healthcare software engineering."],
+        ["#experiencia .timeline article:nth-child(1) .exp-title", 'Resident Physician — Physical Medicine &amp; Rehabilitation <span class="exp-org">· IMSS Mérida (HGR No. 1) / UADY</span>'],
+        ["#experiencia .timeline article:nth-child(1) .exp-dates", "March 2023 – present · Mérida, Yucatán"],
+        ["#experiencia .timeline article:nth-child(1) .project-bullets", "<li>Designed and deployed a digital clinical scales system (FIM, Barthel) for neurological and orthopedic patients, cutting visit evaluation time from 30 to 10 minutes (<strong>–67%</strong>).</li><li>Automated ETL/parsing from PDF clinical reports with Python to generate statistical KPIs for medical leadership.</li><li>Analyzed rehabilitation protocols with Python (<code>pandas</code>, <code>Seaborn</code>) and descriptive statistics to identify scheduling bottlenecks, contributing to a <strong>+15% increase in successful therapeutic discharges</strong>.</li><li>Structured multi-phase clinical research protocols (I–III) under STROBE guidelines and national INDICAS quality indicators.</li>"],
+        ["#experiencia .timeline article:nth-child(2) .exp-title", 'Full Stack Developer &amp; EdTech Architect <span class="exp-org">· Funcionalia Sporting</span>'],
+        ["#experiencia .timeline article:nth-child(2) .exp-dates", "March 2024 – present · Remote"],
+        ["#experiencia .timeline article:nth-child(2) .exp-context", 'Ultrasound-guided interventionism educational platform for specialist physicians: <a href="https://rehabilintervencionista.com/" target="_blank" rel="noopener noreferrer">rehabilintervencionista.com</a>'],
+        ["#experiencia .timeline article:nth-child(2) .project-bullets", "<li>Designed and built an LMS and PWA platform (Next.js / React, TypeScript, Supabase) with VOD (Mux), live classes (LiveKit), payments (Stripe), exams, QR attendance, and verifiable PDF diplomas.</li><li>Integrated REST APIs, Web Push notifications, content search, comments, and support tickets, centralizing academic operations.</li><li>Built usage and academic performance dashboards for medical administration decision-making.</li>"],
+        ["#experiencia .timeline article:nth-child(3) .exp-title", 'Occupational Physician <span class="exp-org">· The Home Depot</span>'],
+        ["#experiencia .timeline article:nth-child(3) .exp-dates", "April 2022 – January 2023 · Nogales, Sonora"],
+        ["#experiencia .timeline article:nth-child(3) .project-bullets", "<li>Managed ST-7 reports, pre-employment exams, and clinical follow-up for 200+ employees, maintaining audit-ready records and analyzing occupational health metrics.</li>"],
+        ["#experiencia .timeline article:nth-child(4) .exp-title", 'Occupational Health Physician <span class="exp-org">· Sabritas (PepsiCo) / SIEM / Farmacias GI</span>'],
+        ["#experiencia .timeline article:nth-child(4) .exp-dates", "March 2018 – September 2021 · Sonora"],
+        ["#experiencia .timeline article:nth-child(4) .project-bullets", "<li>Documented ST-7 and ST-9 forms, executed COVID-19 and industrial safety protocols, and structured occupational health databases (audiometry and spirometry) in manufacturing and mining (CEMEX, Martinrea).</li>"],
+        ["#experiencia .timeline article:nth-child(5) .exp-title", 'General Physician — Internship &amp; Social Service <span class="exp-org">· IMSS / UMF No. 37 / UVM</span>'],
+        ["#experiencia .timeline article:nth-child(5) .exp-dates", "December 2016 – January 2018 · Hermosillo &amp; Bácum, Sonora"],
+        ["#experiencia .timeline article:nth-child(5) .project-bullets", "<li>Primary care consultations, minor medical-surgical procedures, NOM-004 compliant clinical records, and community health education.</li>"],
+        ["#heading-edu", "Education, Certifications &amp; Languages"],
+        ["#formacion .edu-grid article:nth-child(1) h3", "Data Science Bootcamp"],
+        ["#formacion .edu-grid article:nth-child(1) p", "<strong>TripleTen</strong> · April 2026 – November 2026 · Completed"],
+        ["#formacion .edu-grid article:nth-child(2) h3", "Residency in Physical Medicine &amp; Rehabilitation"],
+        ["#formacion .edu-grid article:nth-child(2) p", "<strong>IMSS Mérida (UADY)</strong> · March 2023 – present · 4th year – March 2027"],
+        ["#formacion .edu-grid article:nth-child(3) h3", "Doctor of Medicine (MD)"],
+        ["#formacion .edu-grid article:nth-child(3) p", "<strong>Universidad del Valle de México</strong> · 2011 – 2016"],
+        ["#formacion .cert-row article:nth-child(1) h3", "Certifications"],
+        ["#formacion .cert-row article:nth-child(1) .project-bullets", "<li>Data Science Certificate — TripleTen, 2026</li><li>Advanced Cardiovascular Life Support (ACLS) — NHCPS, 2021</li>"],
+        ["#formacion .cert-row article:nth-child(2) h3", "Languages"],
+        ["#formacion .cert-row article:nth-child(2) .project-bullets", "<li><strong>Spanish:</strong> Native</li><li><strong>English:</strong> Advanced (C1)</li>"],
+        ["#heading-contact", "Collaboration &amp; Direct Contact"],
+        ["#contacto .section-sub", "Available for HealthTech/Data roles and digital solutions development for clinics, hospitals, and academia."],
+        ["#contacto .contact-card h3", "How can we work together?"],
+        [".collab-list", "<li><strong>Custom Development:</strong> Clinical records, patient portals, specialized calculators, and EdTech platforms with video, exams, and diplomas.</li><li><strong>Implementation / White-Label:</strong> Adapting DeepLuxMed ecosystem modules to your clinic or institution's brand and workflows.</li><li><strong>Clinical AI &amp; Data Consulting:</strong> Computer vision for biomechanics, PDF/OCR ETL automation, and operational or biostatistical analytics.</li>"],
+        [".contact-buttons a:nth-child(1)", "Message on WhatsApp (+52 999 592 6827)"],
+        [".contact-buttons a:nth-child(2)", "Email jmyocupicior@gmail.com"],
+        [".contact-buttons a:nth-child(3)", "Connect on LinkedIn"],
+        [".contact-buttons a:nth-child(4)", "Explore GitHub (@JMYocupicioR)"],
+        [".site-footer p", "Juan Marcos Yocupicio Robles · DeepLuxMed · Mérida, Yucatán, Mexico · Public profile ready for GitHub Pages"]
+      ];
+
+      const esSnapshot = new Map();
+      const esTitle = document.title;
+
+      function applyLanguage(lang) {
+        const isEn = lang === "en";
+        document.documentElement.lang = isEn ? "en" : "es";
+        document.title = isEn
+          ? "Juan Marcos Yocupicio Robles · PM&R Physician, HealthTech & Clinical AI"
+          : esTitle;
+
+        enPairs.forEach(([selector, enHtml]) => {
+          const el = document.querySelector(selector);
+          if (!el) return;
+          if (!esSnapshot.has(selector)) {
+            esSnapshot.set(selector, el.innerHTML);
+          }
+          el.innerHTML = isEn ? enHtml : esSnapshot.get(selector);
+        });
+
+        if (langToggle) {
+          langToggle.textContent = isEn ? "ES" : "EN";
+          langToggle.setAttribute(
+            "aria-label",
+            isEn ? "Traducir CV a español" : "Translate CV to English"
+          );
+        }
+      }
+
+      if (langToggle) {
+        try {
+          if (localStorage.getItem("cv-lang") === "en") {
+            applyLanguage("en");
+          }
+        } catch (_) {}
+
+        langToggle.addEventListener("click", () => {
+          const next = document.documentElement.lang === "en" ? "es" : "en";
+          applyLanguage(next);
+          try {
+            if (next === "es") {
+              localStorage.removeItem("cv-lang");
+            } else {
+              localStorage.setItem("cv-lang", next);
+            }
+          } catch (_) {}
         });
       }
 
