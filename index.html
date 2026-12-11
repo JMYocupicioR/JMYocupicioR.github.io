@@ -812,7 +812,7 @@
     @media print {
       @page {
         size: Letter;
-        margin: 0.35in 0.45in;
+        margin: 0.2in 0.28in;
       }
 
       :root {
@@ -833,16 +833,21 @@
       }
 
       body {
-        font-size: 8.2pt;
-        line-height: 1.25;
+        font-size: 6.7pt;
+        line-height: 1.16;
         background: #ffffff;
         color: #111827;
+      }
+
+      html {
+        font-size: 9.5px;
       }
 
       .topbar,
       .filter-bar,
       .hero-actions,
       .site-footer,
+      .contact-buttons,
       .no-print {
         display: none !important;
       }
@@ -855,8 +860,18 @@
       .hero,
       .card {
         box-shadow: none;
-        padding: 7px 10px;
-        border-radius: 5px;
+        padding: 4px 6px;
+        border-radius: 4px;
+      }
+
+      .section-head {
+        break-after: avoid;
+        margin-block-end: 3px;
+      }
+
+      .section-sub {
+        font-size: 6.5pt;
+        margin-block: 0;
       }
 
       .kpi,
@@ -864,78 +879,142 @@
       .project-card,
       .security-card,
       .timeline-item,
-      .edu-card {
+      .edu-card,
+      .contact-card {
         break-inside: avoid;
       }
 
       h1 {
-        font-size: 1.35rem;
-        margin-block-end: 2px;
+        font-size: 12pt;
+        line-height: 1.12;
+        margin-block-end: 1px;
       }
 
       h2 {
-        font-size: 1rem;
-        margin-block-end: 6px;
+        font-size: 8.4pt;
+        margin-block: 0 1px;
       }
 
       h3 {
-        font-size: 0.88rem;
+        font-size: 7.3pt;
+        line-height: 1.15;
+        margin-block: 0 1px;
+      }
+
+      p {
+        margin-block: 1.5px;
       }
 
       .availability-pill {
-        padding: 2px 8px;
-        font-size: 0.72rem;
-        margin-block-end: 6px;
+        padding: 1px 6px;
+        font-size: 6.3pt;
+        margin-block-end: 2px;
       }
 
       .hero-summary,
       .hero-subtitle {
-        margin-block: 4px;
+        margin-block: 1.5px;
+      }
+
+      .hero-meta {
+        gap: 4px 10px;
+        margin-block-start: 2px;
+        font-size: 6.5pt;
       }
 
       .kpi-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
-        margin-block-start: 6px;
-        padding-block-start: 6px;
+        gap: 4px;
+        margin-block-start: 4px;
+        padding-block-start: 4px;
       }
 
       .kpi {
-        padding: 5px 8px;
+        padding: 3px 5px;
       }
 
-      .skills-grid,
-      .projects-grid,
-      .security-grid {
+      .kpi-value {
+        font-size: 8.8pt;
+      }
+
+      .kpi-label {
+        font-size: 6.1pt;
+        line-height: 1.12;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+        gap: 4px;
       }
 
+      .security-grid,
       .edu-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
+        gap: 4px;
       }
 
       .project-card {
-        gap: 6px;
+        gap: 2px;
       }
 
       .project-card[hidden] {
         display: flex !important;
       }
 
+      .project-meta {
+        gap: 4px;
+        font-size: 6.2pt;
+      }
+
+      .project-bullets {
+        margin-block: 1.5px;
+        padding-inline-start: 11px;
+      }
+
+      .project-bullets li:not(:last-child) {
+        margin-block-end: 1px;
+      }
+
+      .project-card .btn,
+      .project-card a.btn {
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--brand-link);
+        text-decoration: underline;
+        font-size: 6.3pt;
+        min-height: auto;
+        justify-content: flex-start;
+      }
+
+      .tag-list {
+        gap: 2px;
+        margin-block-start: 2px;
+      }
+
       .tag,
       .pill {
-        padding: 1px 6px;
-        font-size: 0.72rem;
+        padding: 0.5px 4px;
+        font-size: 6pt;
       }
 
       .timeline {
-        gap: 6px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
       }
 
       .timeline-item {
-        padding: 6px 10px;
+        padding: 4px 6px;
+      }
+
+      .timeline-item:first-child {
+        grid-column: 1 / -1;
       }
 
       details.tech-details {
@@ -943,7 +1022,7 @@
       }
 
       .section {
-        margin-block-start: 8px;
+        margin-block-start: 5px;
       }
     }
   </style>
