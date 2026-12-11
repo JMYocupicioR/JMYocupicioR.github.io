@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Juan Marcos Yocupicio Robles · Médico Rehabilitador, HealthTech & Clinical AI</title>
+  <meta name="description" content="Perfil profesional y CV público de Juan Marcos Yocupicio Robles: Médico Especialista en Rehabilitación, HealthTech & Clinical AI Builder y Healthcare Data Analyst (DeepLuxMed).">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Juan Marcos Yocupicio Robles — HealthTech, Clinical AI & Healthcare Data">
+  <meta property="og:description" content="Médico Especialista en Rehabilitación con +9 años de experiencia clínica y creador del ecosistema DeepLuxMed: biomecánica 3D con IA, expedientes clínicos (NOM-024), calculadoras hospitalarias y EdTech médica.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3a5b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='22' font-weight='700'%3EJMYR%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Fallback tokens for browsers without light-dark() */
+      --bg-page: #f3f6fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-pill: #eef4fa;
+      --bg-accent-soft: #e6f4f2;
+      --ink-primary: #111827;
+      --ink-body: #1f2937;
+      --ink-muted: #4b5563;
+      --ink-soft: #64748b;
+      --brand-primary: #0b3a5b;
+      --brand-primary-ink: #ffffff;
+      --brand-accent: #0f766e;
+      --brand-link: #0563c1;
+      --border-subtle: #dbe4ef;
+      --border-strong: #b6c6d9;
+      --focus-ring: #0563c1;
+      --shadow-color-1: rgba(15, 23, 42, 0.05);
+      --shadow-color-2: rgba(11, 58, 91, 0.06);
+      --shadow-card: 0 1px 2px var(--shadow-color-1), 0 10px 30px var(--shadow-color-2);
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-width: 1040px;
+
+      scrollbar-color: var(--border-strong) var(--bg-page);
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg-page: #0b1220;
+        --bg-surface: #111a2c;
+        --bg-subtle: #162238;
+        --bg-pill: #1b2a44;
+        --bg-accent-soft: #102d33;
+        --ink-primary: #f8fafc;
+        --ink-body: #e2e8f0;
+        --ink-muted: #cbd5e1;
+        --ink-soft: #94a3b8;
+        --brand-primary: #7dd3fc;
+        --brand-primary-ink: #082032;
+        --brand-accent: #2dd4bf;
+        --brand-link: #60a5fa;
+        --border-subtle: #24344e;
+        --border-strong: #374e72;
+        --focus-ring: #7dd3fc;
+        --shadow-color-1: rgba(0, 0, 0, 0.35);
+        --shadow-color-2: rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      --bg-page: #0b1220;
+      --bg-surface: #111a2c;
+      --bg-subtle: #162238;
+      --bg-pill: #1b2a44;
+      --bg-accent-soft: #102d33;
+      --ink-primary: #f8fafc;
+      --ink-body: #e2e8f0;
+      --ink-muted: #cbd5e1;
+      --ink-soft: #94a3b8;
+      --brand-primary: #7dd3fc;
+      --brand-primary-ink: #082032;
+      --brand-accent: #2dd4bf;
+      --brand-link: #60a5fa;
+      --border-subtle: #24344e;
+      --border-strong: #374e72;
+      --focus-ring: #7dd3fc;
+      --shadow-color-1: rgba(0, 0, 0, 0.35);
+      --shadow-color-2: rgba(0, 0, 0, 0.28);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg-page: light-dark(#f3f6fa, #0b1220);
+        --bg-surface: light-dark(#ffffff, #111a2c);
+        --bg-subtle: light-dark(#f8fafc, #162238);
+        --bg-pill: light-dark(#eef4fa, #1b2a44);
+        --bg-accent-soft: light-dark(#e6f4f2, #102d33);
+        --ink-primary: light-dark(#111827, #f8fafc);
+        --ink-body: light-dark(#1f2937, #e2e8f0);
+        --ink-muted: light-dark(#4b5563, #cbd5e1);
+        --ink-soft: light-dark(#64748b, #94a3b8);
+        --brand-primary: light-dark(#0b3a5b, #7dd3fc);
+        --brand-primary-ink: light-dark(#ffffff, #082032);
+        --brand-accent: light-dark(#0f766e, #2dd4bf);
+        --brand-link: light-dark(#0563c1, #60a5fa);
+        --border-subtle: light-dark(#dbe4ef, #24344e);
+        --border-strong: light-dark(#b6c6d9, #374e72);
+        --focus-ring: light-dark(#0563c1, #7dd3fc);
+        --shadow-color-1: light-dark(rgba(15, 23, 42, 0.05), rgba(0, 0, 0, 0.35));
+        --shadow-color-2: light-dark(rgba(11, 58, 91, 0.06), rgba(0, 0, 0, 0.28));
+      }
+    }
+
+    html {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      accent-color: var(--brand-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .card, .btn, .filter-btn {
+        transition: none !important;
+      }
+    }
+
+    body, header, nav, main, section, article, footer, div, ul, ol, li, figure, details, summary, button, a {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-body);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(a:any-link, button, summary):focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 16px;
+      inset-block-start: -100px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--brand-primary);
+      color: var(--brand-primary-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 12px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-inline-size: var(--max-width);
+      margin-inline: auto;
+      padding-block: 10px;
+      padding-inline: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      min-block-size: 36px;
+    }
+
+    .brand-badge {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 8px;
+      background: var(--brand-primary);
+      color: var(--brand-primary-ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding-block: 6px;
+      padding-inline: 10px;
+      min-block-size: 36px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-pill);
+      color: var(--ink-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Theme toggle branching without JS-only classes */
+    .theme-toggle .label-to-light { display: none; }
+    .theme-toggle .label-to-dark { display: inline-flex; align-items: center; gap: 6px; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .label-to-dark { display: none; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .label-to-light { display: inline-flex; align-items: center; gap: 6px; }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .label-to-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .label-to-light { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-block-size: 40px;
+      padding-block: 8px;
+      padding-inline: 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--brand-primary);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: var(--brand-primary-ink);
+      border-color: var(--brand-primary);
+    }
+
+    .btn-accent {
+      background: var(--brand-accent);
+      color: #ffffff;
+      border-color: var(--brand-accent);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .btn-accent {
+      color: #042f2e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .btn-accent {
+        color: #042f2e;
+      }
+    }
+
+    .btn-compact {
+      min-block-size: 36px;
+      padding-block: 6px;
+      padding-inline: 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Main container */
+    .container {
+      max-inline-size: var(--max-width);
+      margin-inline: auto;
+      padding-block: 28px 56px;
+      padding-inline: 20px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-identity {
+      flex: 1 1 560px;
+      min-inline-size: 0;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-block: 5px;
+      padding-inline: 12px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      color: var(--brand-accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-block-end: 12px;
+    }
+
+    .dot {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .hero-role {
+      margin-block: 10px 6px;
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+
+    .hero-location {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-summary {
+      margin: 0;
+      max-inline-size: 74ch;
+      font-size: 0.98rem;
+      color: var(--ink-body);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block-start: 20px;
+    }
+
+    .copy-feedback {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+      align-self: center;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-block-start: 24px;
+      padding-block-start: 22px;
+      border-block-start: 1px solid var(--border-subtle);
+    }
+
+    .kpi-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .kpi-value {
+      display: block;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--brand-primary);
+    }
+
+    .kpi-label {
+      display: block;
+      margin-block-start: 4px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    .section {
+      margin-block-start: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-block-end: 16px;
+      padding-block-end: 8px;
+      border-block-end: 2px solid var(--border-subtle);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Skills 4-pillar grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      line-height: 1.3;
+      color: var(--ink-primary);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+    }
+
+    .tag {
+      padding-block: 3px;
+      padding-inline: 9px;
+      border-radius: 7px;
+      background: var(--bg-pill);
+      color: var(--ink-body);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Project filters & cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-end: 16px;
+    }
+
+    .filter-btn {
+      min-block-size: 36px;
+      padding-block: 6px;
+      padding-inline: 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--brand-primary);
+      color: var(--brand-primary-ink);
+      border-color: var(--brand-primary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-card[hidden] {
+      display: none;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-block-end: 6px;
+    }
+
+    .project-category {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-accent);
+    }
+
+    .project-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding-block: 2px;
+      padding-inline: 8px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      color: var(--brand-accent);
+    }
+
+    .project-desc {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-body);
+    }
+
+    .project-bullets {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .project-bullets li:not(:last-child) {
+      margin-block-end: 5px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-start: 4px;
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-block-size: 34px;
+      padding-block: 4px;
+      padding-inline: 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--brand-link);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .project-links a:hover {
+      border-color: var(--brand-link);
+      text-decoration: underline;
+    }
+
+    details.tech-details {
+      margin-block-start: 8px;
+      border-block-start: 1px dashed var(--border-subtle);
+      padding-block-start: 8px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    details.tech-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding-block: 4px;
+    }
+
+    /* Security 4-pillar grid */
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .security-card {
+      border-inline-start: 4px solid var(--brand-accent);
+    }
+
+    .security-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-body);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exp-title {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--ink-primary);
+    }
+
+    .exp-org {
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-inline-start: 6px;
+    }
+
+    .exp-dates {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .exp-context {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .exp-context a {
+      color: var(--brand-link);
+      font-weight: 600;
+    }
+
+    /* Education & Credentials */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .edu-card p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .cert-row {
+      margin-block-start: 14px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+    }
+
+    /* Collaboration & Contact */
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .collab-list {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      font-size: 0.93rem;
+    }
+
+    .collab-list li:not(:last-child) {
+      margin-block-end: 6px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .site-footer {
+      max-inline-size: var(--max-width);
+      margin-inline: auto;
+      padding-block: 0 36px;
+      padding-inline: 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .kpi-grid,
+      .skills-grid,
+      .projects-grid,
+      .security-grid,
+      .edu-grid,
+      .cert-row,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 22px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Clean Print / PDF CV Layout */
+    @media print {
+      @page {
+        size: Letter;
+        margin: 0.45in 0.55in;
+      }
+
+      :root {
+        --bg-page: #ffffff !important;
+        --bg-surface: #ffffff !important;
+        --bg-subtle: #ffffff !important;
+        --bg-pill: #f1f5f9 !important;
+        --bg-accent-soft: #ecfdf5 !important;
+        --ink-primary: #0f172a !important;
+        --ink-body: #1f2937 !important;
+        --ink-muted: #4b5563 !important;
+        --ink-soft: #64748b !important;
+        --brand-primary: #0b3a5b !important;
+        --brand-accent: #0f766e !important;
+        --brand-link: #0563c1 !important;
+        --border-subtle: #cbd5e1 !important;
+        --shadow-card: none !important;
+      }
+
+      body {
+        font-size: 9.2pt;
+        line-height: 1.38;
+        background: #ffffff;
+        color: #111827;
+      }
+
+      .topbar,
+      .filter-bar,
+      .hero-actions,
+      .site-footer,
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-inline-size: none;
+        padding: 0;
+      }
+
+      .hero,
+      .card {
+        box-shadow: none;
+        padding: 10px 12px;
+        border-radius: 6px;
+        break-inside: avoid;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-block-start: 10px;
+        padding-block-start: 10px;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .security-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .edu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .project-card[hidden] {
+        display: flex !important;
+      }
+
+      details.tech-details {
+        display: none;
+      }
+
+      .section {
+        margin-block-start: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-badge" aria-hidden="true">JMYR</span>
+        <span>Juan Marcos Yocupicio · DeepLuxMed</span>
+      </a>
+
+      <nav aria-label="Navegación de secciones">
+        <ul class="nav-links">
+          <li><a href="#habilidades">Competencias</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#seguridad">Seguridad</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-compact theme-toggle" type="button" aria-label="Cambiar tema de color">
+          <span class="label-to-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            Oscuro
+          </span>
+          <span class="label-to-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            Claro
+          </span>
+        </button>
+        <button id="print-btn" class="btn btn-primary btn-compact" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container" tabindex="-1">
+    <!-- HERO / PERFIL PÚBLICO -->
+    <section id="inicio" class="hero" aria-labelledby="hero-name">
+      <div class="hero-top">
+        <div class="hero-identity">
+          <div class="availability-pill">
+            <span class="dot" aria-hidden="true"></span>
+            Disponible para proyectos HealthTech, Data &amp; Consultoría Clínica
+          </div>
+          <h1 id="hero-name">Juan Marcos Yocupicio Robles</h1>
+          <p class="hero-role">Médico Especialista en Rehabilitación · HealthTech &amp; Clinical AI Builder · Healthcare Data Analyst</p>
+          <p class="hero-location">Mérida, Yucatán, México (Remoto / Híbrido) · Inglés C1 · +9 años de experiencia médica</p>
+          <p class="hero-summary">
+            Médico Residente de 4.º año en Medicina Física y Rehabilitación, Analista de Datos en Salud (TripleTen) y fundador del ecosistema <strong>DeepLuxMed</strong>. Combino práctica clínica hospitalaria con ingeniería de software full-stack, visión artificial en navegador (Three.js, TensorFlow.js, MediaPipe), bioestadística en Python y arquitecturas seguras en PostgreSQL/Supabase (RLS, RBAC, auditoría) alineadas con NOM-004, NOM-024 y LFPDPPP.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#proyectos">Explorar proyectos en producción</a>
+            <a class="btn btn-accent" href="https://wa.me/529995926827?text=Hola%20Dr.%20Juan%20Marcos%2C%20vi%20tu%20perfil%20p%C3%BAblico%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
+            <button id="copy-email-btn" class="btn" type="button">Copiar correo (jmyocupicior@gmail.com)</button>
+            <a class="btn" href="https://www.linkedin.com/in/j-marcos-yocupicio-r-472a15363" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn" href="https://github.com/JMYocupicioR" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span id="copy-status" class="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Indicadores clave de impacto">
+        <div class="kpi-item">
+          <span class="kpi-value">+9 años</span>
+          <span class="kpi-label">De práctica médica clínica, laboral y hospitalaria</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-value">–67 %</span>
+          <span class="kpi-label">Tiempo de evaluación clínica (de 30 a 10 min en consulta)</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-value">+15 %</span>
+          <span class="kpi-label">Aumento en altas terapéuticas exitosas mediante analítica</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-value">2 hospitales</span>
+          <span class="kpi-label">Con calculadora clínica en uso real (T1 y HRAPY)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETENCIAS TÉCNICAS Y CLÍNICAS -->
+    <section id="habilidades" class="section" aria-labelledby="heading-skills">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-skills">Competencias Híbridas (Clínica · Datos · Ingeniería)</h2>
+          <p class="section-sub">Capacidad integral para diseñar desde el flujo médico real hasta el despliegue seguro en producción.</p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <article class="card">
+          <h3>Datos, Bioestadística e Inteligencia Artificial</h3>
+          <p class="project-desc">Extracción, limpieza, modelado predictivo y visión artificial aplicada al análisis clínico y de movimiento.</p>
+          <ul class="tag-list">
+            <li class="tag">SQL (PostgreSQL / SQLite)</li>
+            <li class="tag">Python (pandas / NumPy)</li>
+            <li class="tag">SciPy / statsmodels</li>
+            <li class="tag">scikit-learn</li>
+            <li class="tag">Power BI &amp; Tableau</li>
+            <li class="tag">ETL &amp; OCR (Tesseract / PDF)</li>
+            <li class="tag">TensorFlow.js / MediaPipe</li>
+            <li class="tag">OpenAI / Gemini / WebLLM</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Ingeniería de Producto y Full Stack</h3>
+          <p class="project-desc">Aplicaciones web progresivas, móviles multiplataforma, escritorio offline y visualización anatómica 3D.</p>
+          <ul class="tag-list">
+            <li class="tag">TypeScript</li>
+            <li class="tag">React 19 &amp; Next.js</li>
+            <li class="tag">React Native / Expo</li>
+            <li class="tag">Electron</li>
+            <li class="tag">Three.js / R3F</li>
+            <li class="tag">Supabase (Auth / Edge)</li>
+            <li class="tag">Web Workers &amp; IndexedDB</li>
+            <li class="tag">Vitest / Playwright</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Seguridad, Privacidad y Normativa en Salud</h3>
+          <p class="project-desc">Diseño orientado a protección de datos sensibles, trazabilidad clínica y cumplimiento regulatorio.</p>
+          <ul class="tag-list">
+            <li class="tag">PostgreSQL RLS</li>
+            <li class="tag">RBAC multi-clínica</li>
+            <li class="tag">audit_logs &amp; ARCO</li>
+            <li class="tag">Edge AI local en navegador</li>
+            <li class="tag">NOM-004 &amp; NOM-024</li>
+            <li class="tag">LFPDPPP</li>
+            <li class="tag">INDICAS &amp; STROBE</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Dominio Clínico y EdTech Médica</h3>
+          <p class="project-desc">Conocimiento directo de especialidad médica para construir herramientas adoptadas sin fricción.</p>
+          <ul class="tag-list">
+            <li class="tag">Medicina Física y Rehabilitación</li>
+            <li class="tag">Biomecánica &amp; OGS / OpenSim</li>
+            <li class="tag">Electrodiagnóstico (ENMG)</li>
+            <li class="tag">Toxina Botulínica</li>
+            <li class="tag">Escalas FIM / Barthel / CIF</li>
+            <li class="tag">LMS (Mux / LiveKit / Stripe)</li>
+            <li class="tag">Repetición espaciada SM-2</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS PRINCIPALES Y CATÁLOGO -->
+    <section id="proyectos" class="section" aria-labelledby="heading-projects">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-projects">Ecosistema de Proyectos (DeepLuxMed &amp; Analítica)</h2>
+          <p class="section-sub">Soluciones clínicas, biomecánicas, educativas y estadísticas diseñadas e implementadas de principio a fin.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todos (8)</button>
+        <button class="filter-btn" type="button" data-filter="ia" aria-pressed="false">Biomecánica &amp; IA</button>
+        <button class="filter-btn" type="button" data-filter="clinica" aria-pressed="false">Clínica &amp; EHR</button>
+        <button class="filter-btn" type="button" data-filter="edtech" aria-pressed="false">EdTech Médico</button>
+        <button class="filter-btn" type="button" data-filter="datos" aria-pressed="false">Datos &amp; Bioestadística</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card" data-category="ia">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Visión Artificial · 3D</span>
+              <span class="project-badge">100 % Local en Navegador</span>
+            </div>
+            <h3>Anatomy Studio 3D &amp; GaitTest</h3>
+            <p class="project-desc">Laboratorio clínico de marcha por webcam/video y visor anatómico 3D con rig completo (237 huesos, 511 músculos) y 257 fichas anatómicas Z-Anatomy en español.</p>
+            <ul class="project-bullets">
+              <li>Estimación de pose con <strong>BlazePose (33 landmarks)</strong>, MoveNet y PoseNet sin equipo costoso de laboratorio.</li>
+              <li>Post-procesamiento biomecánico en <strong>Web Worker</strong> (PCHIP, filtro Butterworth 4.º orden) y puntuación OGS automática.</li>
+              <li>Exportación a PDF clínico, CSV, C3D y <strong>OpenSim (.trc / .mot)</strong> con privacidad total en IndexedDB.</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>React 19, TypeScript, Three.js / React Three Fiber, TensorFlow.js, MediaPipe Pose, Zustand, Web Workers, jsPDF, Vitest y Playwright.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/JMYocupicioR/Anatomy3d-biomecanics" target="_blank" rel="noopener noreferrer">Código en GitHub</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="clinica">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">EHR · Telerrehabilitación</span>
+              <span class="project-badge">NOM-004 / NOM-024</span>
+            </div>
+            <h3>Expediente DLM &amp; AxonDLM</h3>
+            <p class="project-desc">Expediente Clínico Electrónico multi-clínica, agenda inteligente, portal del paciente vía QR y plataforma de telerrehabilitación con captura longitudinal para investigación.</p>
+            <ul class="project-bullets">
+              <li>Base PostgreSQL/Supabase (83+ migraciones) con <strong>Row Level Security (RLS)</strong>, RBAC y bitácoras de auditoría.</li>
+              <li>Editor visual de recetas con snapshot inmutable, firma digital, dictado por voz y asistencia con OpenAI/Gemini.</li>
+              <li>Cuestionarios longitudinales y prescripción de ejercicios (<em>FisioterapiApp</em>) listos para análisis SQL/Python.</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>React, TypeScript, Vite, Supabase (Auth, PostgreSQL, Edge Functions), Tiptap, React Big Calendar, Recharts, jsPDF, QRCode.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://expediente-dlm.com/" target="_blank" rel="noopener noreferrer">expediente-dlm.com</a>
+            <a href="https://axondlm.netlify.app/" target="_blank" rel="noopener noreferrer">axondlm.netlify.app</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="clinica ia">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Decisión Clínica · 3D</span>
+              <span class="project-badge">En uso en Hospital T1 y HRAPY</span>
+            </div>
+            <h3>SONOTOX — Toxina Botulínica</h3>
+            <p class="project-desc">Aplicación especializada para estandarizar el cálculo de dosis, distribución por grupo muscular y guía ecográfica de puntos motores en infiltración con toxina botulínica.</p>
+            <ul class="project-bullets">
+              <li>Adoptada en práctica clínica real en dos sedes hospitalarias (<strong>Hospital T1 y HRAPY</strong>).</li>
+              <li>Reduce errores de cálculo manual por músculo y genera reportes clínicos listos en PDF/DOCX.</li>
+              <li>Integra visualización 3D anatómica y asistencia inteligente con Google Gemini.</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>React, TypeScript, Vite, Three.js / React Three Fiber, Google Gemini, jsPDF, DOCX, IndexedDB.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://toxina.netlify.app/" target="_blank" rel="noopener noreferrer">Abrir demo en toxina.netlify.app</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="clinica">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Evaluación Funcional · Cognición</span>
+              <span class="project-badge">–67 % tiempo en consulta</span>
+            </div>
+            <h3>Escalas-DLM &amp; CognitivApp</h3>
+            <p class="project-desc">Automatización multiplataforma de escalas médicas (FIM, Barthel) y plataforma de rehabilitación cognitiva adaptativa para pacientes neurológicos.</p>
+            <ul class="project-bullets">
+              <li>Redujo el tiempo de evaluación funcional en consulta de <strong>30 a 10 minutos</strong> en residencia IMSS.</li>
+              <li>Motor dinámico de escalas (<code>json-logic-js</code>) en web y móvil (Expo) con generación PDF vía Puppeteer.</li>
+              <li><em>CognitivApp</em> en Next.js + <code>jsPsych 8.0</code> con 27 políticas RLS auditadas y validación Zod.</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>React Native (Expo), Next.js 14, TypeScript, jsPsych 8.0, Supabase, Netlify Functions, Puppeteer, Zod.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://escalas-dlm.com/" target="_blank" rel="noopener noreferrer">escalas-dlm.com</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="edtech">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">EdTech · LMS Médico</span>
+              <span class="project-badge">En producción</span>
+            </div>
+            <h3>Plataforma Curso USG Intervencionista</h3>
+            <p class="project-desc">LMS y PWA para formación de médicos especialistas en intervencionismo ecoguiado (Funcionalia Sporting): video bajo demanda, clases en vivo, exámenes y diplomas.</p>
+            <ul class="project-bullets">
+              <li>Streaming con <strong>Mux</strong>, sesiones en vivo con <strong>LiveKit</strong>, cobros en <strong>Stripe</strong> y notificaciones Web Push.</li>
+              <li>Asistencia verificada con códigos <strong>QR firmados (HMAC)</strong> y generación automática de diplomas PDF.</li>
+              <li>Tableros de uso y desempeño académico para la coordinación médica.</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>Next.js, React, TypeScript, Supabase SSR, Mux, LiveKit, Stripe, Resend, Tiptap, @react-pdf/renderer, ExcelJS.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://rehabilintervencionista.com/" target="_blank" rel="noopener noreferrer">rehabilintervencionista.com</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="edtech">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">EdTech · Móvil &amp; Web</span>
+              <span class="project-badge">Repetición Espaciada SM-2</span>
+            </div>
+            <h3>RehabiQuiz &amp; NeuroSAFE (ElectroDx)</h3>
+            <p class="project-desc">Plataforma gamificada para preparación del examen de Consejo de Rehabilitación (panel web + app Expo) y herramienta educativa de electrodiagnóstico.</p>
+            <ul class="project-bullets">
+              <li>Algoritmo de <strong>repetición espaciada (SM-2)</strong>, progresión por islas clínicas y analítica de brechas (Gap Analysis).</li>
+              <li><em>NeuroSAFE</em> automatiza bancos de casos de EMG y emisión de documentos/constancias verificables con QR.</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>Monorepo React + Vite + Expo (React Native), TanStack Query, Supabase, Recharts, Vitest, @react-pdf/renderer, pdf-lib.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://electro-dx.vercel.app/" target="_blank" rel="noopener noreferrer">electro-dx.vercel.app</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="datos">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Bioestadística Offline</span>
+              <span class="project-badge">Desktop Electron + Python</span>
+            </div>
+            <h3>StatClinic (EstadisticaDLM) &amp; ENMG-DLM</h3>
+            <p class="project-desc">Suite bioestadística de escritorio 100 % offline tipo SPSS para clínicas e investigadores, junto con analizador documental OCR para estudios de electroneuromiografía.</p>
+            <ul class="project-bullets">
+              <li>Motor Python/Flask con pruebas de normalidad, t-test, ANOVA, Mann-Whitney y regresión lineal/logística.</li>
+              <li>Persistencia local en <strong>SQLite</strong> y gráficas interactivas con Plotly sin subir datos sensibles a la nube.</li>
+              <li>Parser <em>ENMG-DLM</em> que extrae hallazgos clínicos desde PDF, DOCX, RTF e imágenes (<code>tesseract.js</code>).</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>Electron, React, TypeScript, Python (Flask, pandas, SciPy, statsmodels, Pydantic), SQLite, Plotly, Tesseract.js, PDF.js.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://electro-dx.vercel.app/" target="_blank" rel="noopener noreferrer">Ver módulo ENMG</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="datos">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Data Science · BI</span>
+              <span class="project-badge">TripleTen (2026)</span>
+            </div>
+            <h3>Portafolio de Ciencia de Datos y Analítica</h3>
+            <p class="project-desc">Pipelines ETL, análisis exploratorio (EDA), modelos predictivos y tableros ejecutivos para decisiones estratégicas de negocio y operación.</p>
+            <ul class="project-bullets">
+              <li>Modelos de retención, predicción de ventas y abandono (<em>churn</em>) con <code>scikit-learn</code>.</li>
+              <li>Consultas analíticas en SQL y visualización ejecutiva en Power BI, Matplotlib y Seaborn.</li>
+            </ul>
+            <details class="tech-details">
+              <summary>Ficha técnica y arquitectura</summary>
+              <p>Python (pandas, NumPy, scikit-learn, Matplotlib, Seaborn), SQL (PostgreSQL/MySQL), Power BI, Jupyter.</p>
+            </details>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/JMYocupicioR" target="_blank" rel="noopener noreferrer">Repositorios en GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEGURIDAD, PRIVACIDAD Y CUMPLIMIENTO -->
+    <section id="seguridad" class="section" aria-labelledby="heading-security">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-security">Seguridad, Privacidad y Cumplimiento Clínico</h2>
+          <p class="section-sub">Arquitectura diseñada para proteger información médica sensible desde el navegador hasta la base de datos.</p>
+        </div>
+      </div>
+
+      <div class="security-grid">
+        <article class="card security-card">
+          <h3>Visión Artificial 100 % Local en Navegador</h3>
+          <p>En <em>Anatomy Studio 3D</em> y <em>GaitTest</em>, el rastreo de pose por webcam, los filtros biomecánicos en Web Workers y la generación de PDF corren en el dispositivo del usuario. El video del paciente nunca se envía a servidores externos.</p>
+        </article>
+
+        <article class="card security-card">
+          <h3>Aislamiento Multi-Clínica (PostgreSQL RLS + RBAC)</h3>
+          <p>Todas las tablas clínicas implementan <strong>Row Level Security (RLS)</strong> estricto por clínica y doctor, además de control por roles (<code>super_admin</code>, <code>doctor</code>, <code>administrator</code>, <code>therapist</code>, <code>assistant</code>, <code>patient</code>) y validación Zod.</p>
+        </article>
+
+        <article class="card security-card">
+          <h3>Auditoría, Trazabilidad y Derechos ARCO</h3>
+          <p>Registro de cambios y accesos en <code>audit_logs</code> y <code>patient_access_logs</code>, snapshots inmutables de prescripciones médicas y módulos para consentimientos y solicitudes ARCO (<code>privacy_consents</code>).</p>
+        </article>
+
+        <article class="card security-card">
+          <h3>Alineación Normativa Sanitaria</h3>
+          <p>Flujos diseñados considerando la <strong>NOM-004-SSA3</strong> (expediente clínico), <strong>NOM-024-SSA3</strong> (sistemas de registro electrónico), <strong>LFPDPPP</strong> (datos personales sensibles en México) e indicadores <strong>INDICAS</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA PROFESIONAL -->
+    <section id="experiencia" class="section" aria-labelledby="heading-exp">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-exp">Experiencia Profesional</h2>
+          <p class="section-sub">Trayectoria combinada entre atención médica hospitalaria/ocupacional e ingeniería de software en salud.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="card">
+          <div class="exp-head">
+            <h3 class="exp-title">Médico Residente — Medicina Física y Rehabilitación <span class="exp-org">· IMSS Mérida (HGR No. 1) / UADY</span></h3>
+            <span class="exp-dates">Marzo 2023 – presente · Mérida, Yucatán</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Diseñé y desplegué un sistema digital de registro y escalas clínicas (FIM, Barthel) para pacientes neurológicos y ortopédicos, reduciendo el tiempo de evaluación en consulta de 30 a 10 minutos (<strong>–67 %</strong>).</li>
+            <li>Automaticé la extracción de datos (ETL/parsing) desde reportes clínicos en PDF con Python para generar indicadores estadísticos para la jefatura médica.</li>
+            <li>Analicé protocolos de rehabilitación con Python (<code>pandas</code>, <code>Seaborn</code>) y estadística descriptiva para detectar cuellos de botella en sesiones, contribuyendo a un <strong>+15 % en altas terapéuticas exitosas</strong>.</li>
+            <li>Estructuré protocolos de investigación clínica multipase (I–III) bajo guía STROBE e indicadores nacionales de calidad INDICAS.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="exp-head">
+            <h3 class="exp-title">Full Stack Developer &amp; Arquitecto EdTech <span class="exp-org">· Funcionalia Sporting</span></h3>
+            <span class="exp-dates">Marzo 2024 – presente · Remoto</span>
+          </div>
+          <p class="exp-context">Plataforma educativa de intervencionismo ecoguiado para médicos especialistas: <a href="https://rehabilintervencionista.com/" target="_blank" rel="noopener noreferrer">rehabilintervencionista.com</a></p>
+          <ul class="project-bullets">
+            <li>Diseñé y desarrollé una plataforma LMS y PWA (Next.js / React, TypeScript, Supabase) con video bajo demanda (Mux), clases en vivo (LiveKit), pagos (Stripe), exámenes, asistencia por QR y diplomas PDF verificables.</li>
+            <li>Integré APIs REST, notificaciones Web Push, búsqueda de contenido, comentarios y tickets de soporte, centralizando la operación académica.</li>
+            <li>Construí tableros de uso y desempeño académico para la toma de decisiones del médico administrador.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="exp-head">
+            <h3 class="exp-title">Médico Laboral <span class="exp-org">· The Home Depot</span></h3>
+            <span class="exp-dates">Abril 2022 – enero 2023 · Nogales, Sonora</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Gestioné dictámenes ST-7, exámenes de ingreso y seguimiento clínico de más de 200 colaboradores, manteniendo expedientes listos para auditoría y analizando indicadores de salud ocupacional.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="exp-head">
+            <h3 class="exp-title">Médico de Salud Ocupacional <span class="exp-org">· Sabritas (PepsiCo) / SIEM / Farmacias GI</span></h3>
+            <span class="exp-dates">Marzo 2018 – septiembre 2021 · Sonora</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Documenté formatos ST-7 y ST-9, apliqué protocolos COVID-19 y de seguridad industrial, y estructuré bases de datos de salud ocupacional (audiometrías y espirometrías) en manufactura y minería (CEMEX, Martinrea).</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="exp-head">
+            <h3 class="exp-title">Médico General — Pasantía y Servicio Social <span class="exp-org">· IMSS / UMF No. 37 / UVM</span></h3>
+            <span class="exp-dates">Diciembre 2016 – enero 2018 · Hermosillo y Bácum, Sonora</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Atención médica de primer nivel, procedimientos médico-quirúrgicos, historias clínicas conformes a NOM-004 y educación para la salud comunitaria.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN Y CERTIFICACIONES -->
+    <section id="formacion" class="section" aria-labelledby="heading-edu">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-edu">Formación Académica, Certificaciones e Idiomas</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <article class="card edu-card">
+          <h3>Campamento en Ciencia de Datos</h3>
+          <p><strong>TripleTen</strong> · Abril 2026 – noviembre 2026 · Concluido</p>
+        </article>
+        <article class="card edu-card">
+          <h3>Especialidad en Medicina Física y Rehabilitación</h3>
+          <p><strong>IMSS Mérida (UADY)</strong> · Marzo 2023 – presente · 4.º año</p>
+        </article>
+        <article class="card edu-card">
+          <h3>Licenciatura en Medicina</h3>
+          <p><strong>Universidad del Valle de México</strong> · 2011 – 2016</p>
+        </article>
+      </div>
+
+      <div class="cert-row">
+        <article class="card">
+          <h3>Certificaciones</h3>
+          <ul class="project-bullets">
+            <li>Certificado en Ciencia de Datos — TripleTen, 2026</li>
+            <li>Advanced Cardiovascular Life Support (ACLS) — NHCPS, 2021</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Idiomas</h3>
+          <ul class="project-bullets">
+            <li><strong>Español:</strong> Nativo</li>
+            <li><strong>Inglés:</strong> Avanzado (C1)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO Y MODALIDADES DE COLABORACIÓN -->
+    <section id="contacto" class="section" aria-labelledby="heading-contact">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-contact">Colaboración y Contacto Directo</h2>
+          <p class="section-sub">Disponible para roles HealthTech/Data y desarrollo de soluciones digitales para clínicas, hospitales y academia.</p>
+        </div>
+      </div>
+
+      <div class="card contact-card">
+        <div>
+          <h3>¿Cómo podemos trabajar juntos?</h3>
+          <ul class="collab-list">
+            <li><strong>Desarrollo a medida:</strong> Expedientes clínicos, portales para pacientes, calculadoras especializadas y plataformas EdTech con video, exámenes y diplomas.</li>
+            <li><strong>Implementación / Marca Blanca:</strong> Adaptación de módulos del ecosistema DeepLuxMed con identidad y flujos de tu clínica o institución.</li>
+            <li><strong>Consultoría en IA clínica y datos:</strong> Visión artificial aplicada a biomecánica, automatización ETL desde PDF/OCR y analítica operativa o bioestadística.</li>
+          </ul>
+        </div>
+
+        <div class="contact-buttons">
+          <a class="btn btn-accent" href="https://wa.me/529995926827?text=Hola%20Dr.%20Juan%20Marcos%2C%20vi%20tu%20CV%20p%C3%BAblico%20y%20me%20interesa%20platicar%20contigo." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp (+52 999 592 6827)</a>
+          <a class="btn btn-primary" href="mailto:jmyocupicior@gmail.com?subject=Contacto%20desde%20Perfil%20P%C3%BAblico%20%E2%80%94%20JMYR">Enviar correo a jmyocupicior@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/j-marcos-yocupicio-r-472a15363" target="_blank" rel="noopener noreferrer">Conectar en LinkedIn</a>
+          <a class="btn" href="https://github.com/JMYocupicioR" target="_blank" rel="noopener noreferrer">Explorar GitHub (@JMYocupicioR)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Juan Marcos Yocupicio Robles · DeepLuxMed · Mérida, Yucatán, México · Perfil público listo para GitHub Pages</p>
+  </footer>
+
+  <script>
+    (function () {
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const themeToggle = document.getElementById("theme-toggle");
+      const printBtn = document.getElementById("print-btn");
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      const copyStatus = document.getElementById("copy-status");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+      const projectCards = Array.from(document.querySelectorAll(".project-card"));
+
+      const systemMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function getSystemScheme() {
+        return systemMedia.matches ? "dark" : "light";
+      }
+
+      function getRenderedScheme() {
+        const content = metaScheme.getAttribute("content");
+        if (content === "light" || content === "dark") return content;
+        return getSystemScheme();
+      }
+
+      function syncThemeButton() {
+        if (!themeToggle) return;
+        const rendered = getRenderedScheme();
+        themeToggle.setAttribute(
+          "aria-label",
+          rendered === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
+        );
+      }
+
+      if (themeToggle && metaScheme) {
+        syncThemeButton();
+        themeToggle.addEventListener("click", () => {
+          const current = getRenderedScheme();
+          const target = current === "dark" ? "light" : "dark";
+          const system = getSystemScheme();
+          try {
+            if (target === system) {
+              localStorage.removeItem("color-scheme");
+              metaScheme.setAttribute("content", "light dark");
+            } else {
+              localStorage.setItem("color-scheme", target);
+              metaScheme.setAttribute("content", target);
+            }
+          } catch (_) {
+            metaScheme.setAttribute("content", target === system ? "light dark" : target);
+          }
+          syncThemeButton();
+        });
+
+        window.addEventListener("storage", (e) => {
+          if (e.key === "color-scheme") {
+            const next = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
+            metaScheme.setAttribute("content", next);
+            syncThemeButton();
+          }
+        });
+
+        systemMedia.addEventListener("change", syncThemeButton);
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener("click", () => window.print());
+      }
+
+      if (copyEmailBtn && copyStatus) {
+        copyEmailBtn.addEventListener("click", async () => {
+          const email = "jmyocupicior@gmail.com";
+          try {
+            await navigator.clipboard.writeText(email);
+            copyStatus.textContent = "Correo copiado al portapapeles.";
+          } catch (_) {
+            copyStatus.textContent = "Correo: jmyocupicior@gmail.com";
+          }
+          setTimeout(() => {
+            copyStatus.textContent = "";
+          }, 3500);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter || "all";
+          filterButtons.forEach((item) => {
+            item.setAttribute("aria-pressed", item === btn ? "true" : "false");
+          });
+          projectCards.forEach((card) => {
+            const categories = (card.dataset.category || "").split(/\s+/);
+            const show = filter === "all" || categories.includes(filter);
+            card.hidden = !show;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
